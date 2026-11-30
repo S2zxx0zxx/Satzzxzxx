@@ -12,12 +12,12 @@ const live = read('portfolio-live.js');
 const data = JSON.parse(read('data/public-repositories.json'));
 const publicRepos = data.public_repositories;
 
-test('repository snapshot is the verified 50 public / 11 private inventory', () => {
+test('repository snapshot is the verified 51 public / 11 private inventory', () => {
   assert.equal(data.github_owner, 'S2zxx0zxx');
-  assert.equal(data.inventory.public_repositories, 50);
+  assert.equal(data.inventory.public_repositories, 51);
   assert.equal(data.inventory.private_repositories_audited, 11);
-  assert.equal(data.inventory.total_audited, 61);
-  assert.equal(publicRepos.length, 50);
+  assert.equal(data.inventory.total_audited, 62);
+  assert.equal(publicRepos.length, 51);
   assert.equal(new Set(publicRepos.map(r => r.name.toLowerCase())).size, data.inventory.public_repositories);
 });
 
@@ -93,7 +93,7 @@ test('game-first building section replaces the former finance/LLM spotlight', ()
   const end = html.indexOf('id="projects"', start);
   const building = html.slice(start, end);
   assert.ok(start > 0 && end > start);
-  assert.equal((building.match(/class="build-item"/g) || []).length, 2);
+  assert.equal((building.match(/class="build-item"/g) || []).length, 4);
   assert.match(building, /ARKYVON · Game Engine/);
   assert.match(building, /Global Chess · Game Development/);
   assert.doesNotMatch(building, /<h3>FinCo-Pilot<\/h3>/);
@@ -104,12 +104,14 @@ test('compact engineering frontier is all dark with exact curated phase states',
   const start = html.indexOf('id="projects"');
   const end = html.indexOf('id="completed-title"', start);
   const frontier = html.slice(start, end);
-  assert.equal((frontier.match(/class="frontier-card frontier-card-lead"/g) || []).length, 4);
+  assert.equal((frontier.match(/class="frontier-card frontier-card-lead"/g) || []).length, 6);
   for (const [serial, status] of [
-    ['01 / GAME ENGINE', 'BUILDING'],
-    ['02 / INTERACTIVE GAMES', 'BUILDING'],
-    ['03 / CREATOR INFRA', 'TESTING'],
-    ['04 / STORAGE SYSTEMS', 'TESTING'],
+    ['01 / UNITY GAMES', 'BUILDING'],
+    ['02 / SIMULATION', 'BUILDING'],
+    ['03 / GAME ENGINE', 'BUILDING'],
+    ['04 / INTERACTIVE GAMES', 'BUILDING'],
+    ['05 / CREATOR INFRA', 'TESTING'],
+    ['06 / STORAGE SYSTEMS', 'TESTING'],
   ]) {
     assert.ok(frontier.includes(serial + '</span><span class="phase-chip ' +
       (status === 'BUILDING' ? 'active' : 'testing') + '">' + status), serial);
@@ -171,7 +173,7 @@ test('all three routes are compact native interactive squares, not tall columns 
   assert.equal((route.match(/<span class="pathway-route"/g) || []).length, 3);
   assert.equal((route.match(/<span class="pathway-dot"/g) || []).length, 3);
   assert.equal((route.match(/class="pathway-nodes"/g) || []).length, 3);
-  assert.equal((route.match(/<a /g) || []).length, 14);
+  assert.equal((route.match(/<a /g) || []).length, 18);
   assert.doesNotMatch(route, /<img\b|<canvas\b|<video\b/);
   assert.match(css, /\.pathway-summary\{[^}]*aspect-ratio:1\/1/);
   assert.match(css, /\.pathways-grid\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
@@ -270,8 +272,9 @@ test('new game projects have exact links and bounded build-stage language', () =
   const end = html.indexOf('id="activity"', start);
   assert.ok(start > html.indexOf('class="hero"') && end > start);
   const recent = html.slice(start, end);
-  assert.equal(recent.split('class="latest-build-card"').length - 1, 3);
+  assert.equal(recent.split('class="latest-build-card"').length - 1, 4);
   const projects = [
+    ['Railway CEO', 'Railway-Ceo-'],
     ['Global Chess Ultimate', 'Global-Chess-Ultimate-PVP-'],
     ['Dragon Arena', 'Dragon-Arena---Clash-Royal'],
     ['Royal Ludo Arena', 'Royal-Ludo-Arena'],
@@ -281,24 +284,28 @@ test('new game projects have exact links and bounded build-stage language', () =
     assert.ok(recent.includes('https://github.com/S2zxx0zxx/' + repo), repo);
     assert.ok(publicRepos.some(r => r.name === repo && r.category === 'GAME / ENGINE'), repo);
   }
+  assert.ok(recent.indexOf('<h3>Dragon Arena</h3>') < recent.indexOf('<h3>Railway CEO</h3>'));
+  assert.ok(recent.indexOf('<h3>Railway CEO</h3>') < recent.indexOf('<h3>Global Chess Ultimate</h3>'));
+  assert.ok(recent.indexOf('<h3>Global Chess Ultimate</h3>') < recent.indexOf('<h3>Royal Ludo Arena</h3>'));
   assert.ok(recent.includes('no production PvP'));
   assert.ok(recent.includes('not live multiplayer'));
   assert.ok(recent.includes('not a Play Store release'));
-  assert.ok(css.includes('.latest-builds-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'));
+  assert.ok(css.includes('.latest-builds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'));
   assert.ok(css.includes('.latest-builds-grid{grid-template-columns:1fr;gap:8px}'));
-  assert.ok(html.includes('data-count="4"'));
-  assert.ok(html.includes('id="publicRepoCount">50'));
-  assert.ok(html.includes('private · audited 24 Nov 2026'));
-  assert.ok(html.includes('repositories · verified 24 Nov 2026'));
+  assert.ok(html.includes('data-count="5"'));
+  assert.ok(html.includes('id="publicRepoCount">51'));
+  assert.ok(html.includes('private · audited 30 Nov 2026'));
+  assert.ok(html.includes('repositories · verified 30 Nov 2026'));
 });
 
 test('repository explorer refresh does not reuse old 47-repo browser cache', () => {
-  assert.ok(live.includes("satzzxzxx-public-repos-v2"));
+  assert.ok(live.includes("satzzxzxx-public-repos-v3"));
   assert.ok(live.includes("n.startsWith('dragon-arena')"));
   assert.ok(live.includes("n.startsWith('royal-ludo')"));
-  assert.ok(live.includes('public-repositories.json?v=20261124b'));
-  assert.ok(html.includes('styles.css?v=20261124b'));
-  assert.ok(html.includes('portfolio-live.js?v=20261124b'));
+  assert.ok(live.includes("n.startsWith('railway-ceo')"));
+  assert.ok(live.includes('public-repositories.json?v=20261130a'));
+  assert.ok(html.includes('styles.css?v=20261130a'));
+  assert.ok(html.includes('portfolio-live.js?v=20261130a'));
   assert.equal(publicRepos.length, data.inventory.public_repositories);
-  assert.equal(data.verified_at, '2026-11-24');
+  assert.equal(data.verified_at, '2026-11-30');
 });

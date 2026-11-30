@@ -683,7 +683,7 @@ h2{
 .latest-builds-heading p{font-size:14px;line-height:1.65;color:#686860;margin:12px 0 0;max-width:610px}
 .latest-builds-index{flex:none;display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid var(--line-dark);border-radius:11px;font:600 10px/1.4 var(--mono);transition:background .2s,color .2s}
 .latest-builds-index:hover,.latest-builds-index:focus-visible{background:#171717;color:#fff}
-.latest-builds-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.latest-builds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .latest-build-card{background:#171717;color:#fff;border:1px solid #292929;border-radius:16px;min-width:0;min-height:245px;display:flex;flex-direction:column;padding:20px}
 .latest-build-top{display:flex;justify-content:space-between;align-items:start;gap:8px;color:#bfbfba;font:600 9px/1.5 var(--mono);letter-spacing:.04em}
 .latest-build-status{color:#171717;background:#eeeee8;border-radius:999px;padding:4px 7px;font-size:8px;letter-spacing:.01em;white-space:nowrap}

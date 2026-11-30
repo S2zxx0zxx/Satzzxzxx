@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "github_owner": "S2zxx0zxx",
-  "verified_at": "2026-11-24",
+  "verified_at": "2026-11-30",
   "inventory": {
-    "public_repositories": 50,
+    "public_repositories": 51,
     "private_repositories_audited": 11,
-    "total_audited": 61
+    "total_audited": 62
   },
   "public_repositories": [
     {
@@ -151,6 +151,10 @@
     {
       "name": "OpenXdrive",
       "category": "ARCHITECTURE / STORAGE"
+    },
+    {
+      "name": "Railway-Ceo-",
+      "category": "GAME / ENGINE"
     },
     {
       "name": "Royal-Ludo-Arena",
